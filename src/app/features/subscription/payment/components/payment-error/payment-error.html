@@ -1,0 +1,28 @@
+<div class="min-h-screen bg-netflix-dark flex items-center justify-center p-6">
+    <div class="max-w-md w-full text-center">
+        <div class="mx-auto w-24 h-24 bg-red-500/10 rounded-full flex items-center justify-center mb-8">
+            <span class="text-6xl">❌</span>
+        </div>
+
+        <h1 class="text-5xl font-bold text-red-500 mb-4">Pago No Completado</h1>
+        <p class="text-xl text-gray-300 mb-10">
+            No pudimos procesar tu pago. Inténtalo nuevamente.
+        </p>
+
+        <div class="space-y-4">
+            <button (click)="retryPayment()"
+                    class="w-full bg-primary hover:bg-red-600 py-4 rounded-2xl text-xl font-semibold transition-all">
+            Intentar de nuevo
+            </button>
+
+            <button (click)="goToSubscription()"
+                    class="w-full bg-zinc-800 hover:bg-zinc-700 py-4 rounded-2xl text-lg font-medium transition-all">
+            Volver a Planes
+            </button>
+        </div>
+
+        <p class="text-gray-500 text-sm mt-10">
+            Si el problema persiste, contacta a nuestro soporte
+        </p>
+    </div>
+</div>

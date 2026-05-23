@@ -1,1 +1,100 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+@import 'sweetalert2/dist/sweetalert2.min.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap');
+
+@font-face {
+  font-family: 'Netflix Sans';
+  src: url('/assets/fonts/NetflixSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+/* Repetir para bold, etc. */
+
+/* ===== Extensión del tema de Tailwind ===== */
+@theme {
+  /* Animaciones personalizadas */
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-slide-down: slide-down 0.3s ease-out both;
+  --animate-scale-up: scale-up 0.2s ease-out both;
+
+  /* Sombras adicionales (opcional) */
+  --shadow-glow: 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+/* ===== Definición de keyframes ===== */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-up {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== Estilos base ===== */
+@layer base {
+  html, body {
+    font-family: 'Netflix Sans', system-ui, -apple-system, sans-serif;
+    background-color: #141414;
+    color: #e5e5e5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tipografía fluida para títulos */
+  h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  /* Scrollbar personalizado estilo Netflix */
+  ::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #4b5563;
+    border-radius: 20px;
+  }
+}
+
+/* Utilidad extra: hover scale sutil para elementos interactivos */
+@utility hover-lift {
+  transition: transform 0.2s ease;
+  animation-delay: --value(integer)ms;
+  &:hover {
+    transform: translateY(-2px);
+  }
+}

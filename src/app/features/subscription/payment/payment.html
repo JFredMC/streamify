@@ -1,0 +1,27 @@
+<div class="min-h-screen bg-netflix-dark flex items-center justify-center p-6">
+    <div class="max-w-md w-full bg-zinc-900 rounded-3xl p-10 text-center">
+        <h1 class="text-3xl font-bold mb-8">Completar Suscripción</h1>
+
+        <div class="mb-10">
+            <p class="text-gray-400">Plan seleccionado</p>
+            <p class="text-4xl font-bold text-primary mt-2">
+                {{ selectedPlan() === 'premium' ? 'Premium' : 'Premium Ultra' }}
+            </p>
+            <p class="text-2xl mt-2">
+                {{ selectedPlan() === 'premium' ? '$19.900' : '$29.900' }} / mes
+            </p>
+        </div>
+
+        <button 
+            (click)="startPayment()"
+            [disabled]="isProcessing()"
+            class="w-full bg-primary hover:bg-red-600 py-5 rounded-2xl text-xl font-semibold transition-all disabled:opacity-70">
+            {{ isProcessing() ? 'Procesando...' : 'Pagar con Wompi' }}
+        </button>
+
+        <p class="text-xs text-gray-500 mt-8">
+            Pago seguro procesado por 
+            <span class="font-semibold">Wompi</span>
+        </p>
+    </div>
+</div>

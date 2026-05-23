@@ -1,0 +1,67 @@
+<div class="min-h-screen bg-netflix-dark flex items-center justify-center px-4">
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="text-center mb-10">
+      <h1 class="text-5xl font-bold text-primary tracking-tighter">STREAMIFY</h1>
+    </div>
+
+    <div class="bg-black/70 p-10 rounded-xl border border-white/10">
+      <h2 class="text-3xl font-semibold mb-8 text-center">Crear Cuenta</h2>
+
+      <!-- Error Message -->
+      @if (errorMessage()) {
+        <div class="bg-red-500/10 border border-red-500 text-red-400 p-4 rounded-lg mb-6 text-center">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <div>
+          <input 
+            type="text" 
+            formControlName="name"
+            placeholder="Nombre completo"
+            class="w-full bg-zinc-900 border border-zinc-700 rounded-md px-5 py-4 focus:outline-none focus:border-primary transition-colors">
+        </div>
+
+        <div>
+          <input 
+            type="email" 
+            formControlName="email"
+            placeholder="Correo electrónico"
+            class="w-full bg-zinc-900 border border-zinc-700 rounded-md px-5 py-4 focus:outline-none focus:border-primary transition-colors">
+        </div>
+
+        <div>
+          <input 
+            type="password" 
+            formControlName="password"
+            placeholder="Contraseña"
+            class="w-full bg-zinc-900 border border-zinc-700 rounded-md px-5 py-4 focus:outline-none focus:border-primary transition-colors">
+        </div>
+
+        <div>
+          <input 
+            type="password" 
+            formControlName="confirmPassword"
+            placeholder="Confirmar contraseña"
+            class="w-full bg-zinc-900 border border-zinc-700 rounded-md px-5 py-4 focus:outline-none focus:border-primary transition-colors">
+        </div>
+
+        <button 
+          type="submit"
+          [disabled]="isLoading() || registerForm.invalid"
+          class="w-full bg-primary hover:bg-red-600 transition-colors py-4 rounded-md font-semibold text-lg disabled:opacity-70">
+          {{ isLoading() ? 'Creando cuenta...' : 'Registrarse' }}
+        </button>
+      </form>
+
+      <div class="mt-6 text-center">
+        <p class="text-gray-400">
+          ¿Ya tienes cuenta? 
+          <a routerLink="/auth/login" class="text-white hover:underline">Inicia sesión</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

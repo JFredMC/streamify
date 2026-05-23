@@ -1,0 +1,79 @@
+<div class="mt-40">
+  <h2 class="text-xl font-semibold mb-4 px-4 flex items-center gap-3">
+    {{ title }}
+    @if (isNew) {
+      <span class="bg-primary text-white text-xs px-3 py-1 rounded-full font-bold">
+        NUEVO
+      </span>
+    }
+    @if (isTrending) {
+      <span class="bg-orange-500 text-white text-xs px-3 py-1 rounded-full font-bold">
+        🔥 TRENDING
+      </span>
+    }
+  </h2>
+
+  <div class="relative group">
+    <div
+      class="flex gap-4 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide scroll-smooth px-4"
+      #scrollContainer
+    >
+      @for (item of items; track item.id) {
+        <app-serie-card *ngFor="let item of items" [serie]="item" />
+        <a
+          [routerLink]="['/series', item.id]"
+          class="min-w-[280px] md:min-w-[320px] snap-start transition-all duration-300 hover:scale-105 group/item"
+        >
+          
+          <div class="relative rounded-xl overflow-hidden shadow-2xl aspect-video bg-zinc-950">
+            <!-- Imagen -->
+            <img
+              [ngSrc]="item.posterUrl || item.thumbnail" 
+              width="320" 
+              height="180"
+              [alt]="item.title"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover/item:scale-105"
+            >
+
+            <!-- Overlay inferior -->
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent h-2/3"></div>
+
+            <!-- Información -->
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <h3 class="font-semibold text-lg leading-tight mb-1 line-clamp-2">
+                {{ item.title }}
+              </h3>
+              
+              <div class="flex items-center gap-3 text-sm">
+                <span class="text-green-400 font-medium">{{ item.rating }} ★</span>
+                <span class="text-gray-400">{{ item.year }}</span>
+                <span class="text-gray-400">{{ item.seasons }} T</span>
+              </div>
+            </div>
+
+            <!-- Badge superior derecho -->
+            @if (item.isNew) {
+              <div class="absolute top-3 right-3 bg-primary text-white text-xs px-2.5 py-1 rounded font-bold">
+                NEW
+              </div>
+            }
+          </div>
+        </a>
+      }
+    </div>
+
+    <!-- Botones de navegación (opcional) -->
+    <button
+      (click)="scrollLeft()" 
+      class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-black text-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all"
+    >
+      ←
+    </button>
+    <button
+      (click)="scrollRight()" 
+      class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-black text-white p-3 rounded-full opacity-0 group-hover:opacity-100 transition-all"
+    >
+      →
+    </button>
+  </div>
+</div>

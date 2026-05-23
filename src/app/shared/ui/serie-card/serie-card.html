@@ -1,0 +1,15 @@
+<div class="relative group rounded-xl overflow-hidden cursor-pointer transform transition-all duration-300 hover:scale-105 hover:z-10 hover:shadow-2xl">
+    <img [ngSrc]="serie.thumbnail" width="300" height="450" class="w-full aspect-[2/3] object-cover" [alt]="serie.title" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+        <h3 class="font-bold text-lg">{{ serie.title }}</h3>
+        <p class="text-sm text-gray-300 line-clamp-2">{{ serie.description }}</p>
+        <div class="flex gap-2 mt-2">
+          <button class="p-2 bg-white rounded-full text-black">
+            ▶
+          </button>
+          <button class="p-2 bg-white/20 rounded-full border border-white/40">
+            +
+          </button>
+        </div>
+    </div>
+</div>

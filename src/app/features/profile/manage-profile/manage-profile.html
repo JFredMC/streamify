@@ -1,0 +1,38 @@
+ 
+<div class="min-h-screen bg-netflix-dark text-white pt-24 pb-12">
+    <div class="max-w-4xl mx-auto px-6">
+        <h1 class="text-4xl font-bold text-center mb-12">Gestionar Perfiles</h1>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            @for (profile of profiles(); track profile.id) {
+            <div class="text-center group">
+                <div class="relative mx-auto w-32 h-32 mb-4">
+                <img [src]="profile.avatar" 
+                        class="w-32 h-32 rounded-xl object-cover border-4 border-transparent group-hover:border-white transition-all">
+                <button class="absolute -bottom-1 -right-1 bg-zinc-800 hover:bg-zinc-700 p-2 rounded-full">
+                    ✏️
+                </button>
+                </div>
+                <p class="font-medium">{{ profile.name }}</p>
+            </div>
+            }
+
+            <!-- Botón Añadir Perfil -->
+            @if (profiles().length < 5) {
+            <div (click)="addNewProfile()" 
+                    class="border-2 border-dashed border-white/30 hover:border-white/60 rounded-2xl h-40 flex flex-col items-center justify-center cursor-pointer transition-colors">
+                <div class="text-5xl mb-3">+</div>
+                <p class="text-sm">Añadir perfil</p>
+            </div>
+            }
+        </div>
+
+        <div class="text-center mt-12">
+            <a routerLink="/browse" 
+                class="inline-block bg-white text-black px-10 py-3 rounded-full font-semibold hover:bg-gray-200">
+            Volver al Inicio
+            </a>
+        </div>
+    </div>
+</div>
+  

@@ -1,0 +1,127 @@
+<div class="min-h-screen bg-netflix-dark text-white pt-20 pb-16">
+    <div class="max-w-6xl mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-5xl font-bold tracking-tighter mb-4">Elige tu plan</h1>
+        <p class="text-xl text-gray-400 max-w-md mx-auto">
+        Disfruta de contenido ilimitado y sin interrupciones
+        </p>
+    </div>
+
+    <!-- Current Plan -->
+    <div class="bg-zinc-900 border border-white/10 rounded-2xl p-6 mb-12 max-w-2xl mx-auto text-center">
+        <p class="text-sm uppercase tracking-widest text-gray-400 mb-2">Plan Actual</p>
+        <p class="text-3xl font-semibold capitalize">{{ currentPlanName() }}</p>
+        
+        @if (currentUser()?.subscription === 'free') {
+        <div class="mt-4 inline-flex items-center gap-2 bg-yellow-500/10 text-yellow-500 px-4 py-2 rounded-full text-sm">
+            <span>⏳</span>
+            <span>{{ currentUser()?.watchLimit }} episodios gratis restantes hoy</span>
+        </div>
+        }
+    </div>
+
+    <!-- Plans Grid -->
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        @for (plan of plans(); track plan.id) {
+        <div class="relative bg-zinc-900 rounded-3xl p-8 flex flex-col h-full transition-all hover:scale-105 border"
+                [class.border-primary]="plan.popular"
+                [class.border-white/10]="!plan.popular"
+                [class.shadow-2xl]="plan.popular">
+
+            @if (plan.popular) {
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-6 py-1 rounded-full">
+                MÁS POPULAR
+            </div>
+            }
+
+            <div class="mb-8">
+            <h3 class="text-3xl font-bold">{{ plan.name }}</h3>
+            <div class="mt-4">
+                <span class="text-5xl font-bold">{{ plan.price }}</span>
+                <span class="text-gray-400">{{ plan.period }}</span>
+            </div>
+            <p class="text-gray-400 mt-2">{{ plan.description }}</p>
+            </div>
+
+            <ul class="space-y-4 mb-10 flex-1">
+            @for (feature of plan.features; track feature) {
+                <li class="flex items-start gap-3">
+                <span class="text-green-500 text-xl mt-0.5">✓</span>
+                <span>{{ feature }}</span>
+                </li>
+            }
+            </ul>
+
+            <button (click)="selectPlan(plan)"
+                    [disabled]="isCurrentPlan(plan.id)"
+                    class="w-full py-4 rounded-2xl font-semibold text-lg transition-all hover:scale-105"
+                    [class.bg-primary]="!isCurrentPlan(plan.id)"
+                    [class.text-black]="!isCurrentPlan(plan.id)"
+                    [class.bg-zinc-700]="isCurrentPlan(plan.id)"
+                    [class.text-gray-400]="isCurrentPlan(plan.id)">
+            {{ isCurrentPlan(plan.id) ? 'Plan Actual' : plan.buttonText }}
+            </button>
+        </div>
+        }
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="mt-20 max-w-4xl mx-auto">
+        <h2 class="text-3xl font-semibold text-center mb-10">¿Por qué suscribirte?</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-zinc-900/70 p-8 rounded-3xl">
+            <h4 class="text-xl font-semibold mb-6">Premium te da:</h4>
+            <ul class="space-y-6">
+            <li class="flex gap-4">
+                <span class="text-2xl">📺</span>
+                <div>
+                <p class="font-medium">Acceso ilimitado</p>
+                <p class="text-gray-400 text-sm">Sin límites diarios de episodios</p>
+                </div>
+            </li>
+            <li class="flex gap-4">
+                <span class="text-2xl">📴</span>
+                <div>
+                <p class="font-medium">Sin anuncios</p>
+                <p class="text-gray-400 text-sm">Experiencia limpia y continua</p>
+                </div>
+            </li>
+            <li class="flex gap-4">
+                <span class="text-2xl">⬇️</span>
+                <div>
+                <p class="font-medium">Descargas para offline</p>
+                <p class="text-gray-400 text-sm">Mira sin internet</p>
+                </div>
+            </li>
+            </ul>
+        </div>
+
+        <div class="bg-zinc-900/70 p-8 rounded-3xl">
+            <h4 class="text-xl font-semibold mb-6">Premium Ultra</h4>
+            <ul class="space-y-6">
+            <li class="flex gap-4">
+                <span class="text-2xl">🎥</span>
+                <div>
+                <p class="font-medium">Calidad 4K + HDR</p>
+                </div>
+            </li>
+            <li class="flex gap-4">
+                <span class="text-2xl">🔊</span>
+                <div>
+                <p class="font-medium">Sonido Dolby Atmos</p>
+                </div>
+            </li>
+            <li class="flex gap-4">
+                <span class="text-2xl">👥</span>
+                <div>
+                <p class="font-medium">Hasta 4 perfiles simultáneos</p>
+                </div>
+            </li>
+            </ul>
+        </div>
+        </div>
+    </div>
+    </div>
+</div>
+  
